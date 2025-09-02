@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulario</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Toastify CSS -->
+   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+
+   <!-- Toastify JS -->
+     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+</head>
+<body>
+
+    <h1 id="title">FORMULARIO DE ENCUESTA</h1>
+    <p id="description">Por favor, rellene este formulario con la información requerida</p>
+
+    <form action="" id="survey-form">
+
+        <fieldset>  
+
+    <label for="name" id="name-label">Nombre:   
+
+        <input type="text" id="name" name="name" placeholder="Nombre" required>
+
+    </label>
+
+    <label for="email" id="email-label">Correo:
+
+        <input type="email" id="email" name="email" placeholder="Correo" required>
+
+    </label>
+
+    <label for="number" id="number-label">Número:
+
+        <input type="number" id="age" name="age" placeholder="Edad" required min="18" max="120">
+      
+    </label>
+
+
+    </fieldset>
+
+
+
+
+    <fieldset>
+        <legend id="radi">Tipo de Cuenta (requerido)
+        <label for="personal" class="persona">Personal
+              <input type="radio" id="personal" name="accountType" value="personal" checked>
+            </label>
+       
+        <label for="business">Negocios  
+        <input type="radio" id="business" name="accountType" value="business">
+        </label>
+        </legend>
+      </fieldset>
+  
+      <fieldset>
+        <legend>Experiencia en el Sitio Web</legend>
+        <label for="dropdown">¿Cómo calificarías tu experiencia en nuestra página web?</label>
+        <select id="dropdown" name="dropdown">
+          <option value="excelente">Excelente</option>
+          <option value="buena">Buena</option>
+          <option value="regular">Regular</option>
+          <option value="mala">Mala</option>
+        </select>
+      </fieldset>
+  
+      <fieldset>
+        <legend>Preferencias</legend>
+        <label for="preference1">Me gustaría ver más descuentos</label>
+        <input type="checkbox" id="preference1" name="preference" value="descuentos">
+        <label for="preference2">Me gustaría ver una mejor navegación en el sitio</label>
+        <input type="checkbox" id="preference2" name="preference" value="navegacion">
+      </fieldset>
+  
+      <fieldset>
+        <legend>Comentarios</legend>
+        <label for="comments">Deja tus comentarios:</label>
+        <textarea id="comments" name="comments" placeholder="Escribe tus comentarios aquí..."></textarea>
+      </fieldset>
+  
+      <button type="submit" id="submit">Enviar</button>
+    </form>
+
+
+
+  <script>
+  document.getElementById("survey-form").addEventListener("submit", function(event) {
+    event.preventDefault(); // evita que se recargue la página
+
+    // Mostrar notificación de éxito con Toastify
+    Toastify({
+      text: "✅ Formulario enviado con éxito",
+      duration: 3000, // tiempo en ms
+      gravity: "top", // "top" o "bottom"
+      position: "right", // "left", "center" o "right"
+      backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)",
+      stopOnFocus: true, // detener el cierre al pasar el mouse
+      } ).showToast();
+
+    // Opcional: limpiar el formulario después de enviar
+    this.reset();
+     
+  });
+</script>
+
+
+
+
+
+  </body>
+  </html>
